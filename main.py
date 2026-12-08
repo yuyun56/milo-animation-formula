@@ -24,6 +24,13 @@ ENTRY = (
 
 
 def validate(text: str) -> None:
+    """Enforce the gate and the formula's own completeness.
+
+    Gate: UTF-8 text of 1 to 1000 characters, not only white space.
+    Completeness: every locked section must be present, and the scene
+    list must name all five scenes, so a truncated formula fails here
+    instead of reaching the judge.
+    """
     if not text or not text.strip():
         raise ValueError("entry must not be empty or only whitespace")
     if len(text) < 1 or len(text) > 1000:
@@ -32,6 +39,10 @@ def validate(text: str) -> None:
     for needle in ("Milo", "LOCK", "TEMPLATE", "TOOLS", "SOUND LOCK", "SCENES"):
         if needle not in text:
             raise ValueError(f"entry missing section: {needle}")
+    scenes = ("1 Street", "2 Alley", "3 Doorstep", "4 Bridge", "5 Dawn")
+    for scene in scenes:
+        if scene not in text:
+            raise ValueError(f"entry missing scene: {scene}")
 
 
 def main() -> int:
